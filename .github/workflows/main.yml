@@ -1,0 +1,34 @@
+name: Pipeline CI/CD - Threat Intelligence
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch: # Permet de déclencher le workflow manuellement depuis l'interface GitHub
+  schedule:
+    - cron: '0 8 * * *' # Exécution automatique tous les jours à 8h00 UTC
+
+jobs:
+  analyse-securite:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Récupération du code source (Checkout)
+        uses: actions/checkout@v3
+
+      - name: 2. Configuration de l'environnement Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: 3. Installation des dépendances requises
+        run: pip install -r requirements.txt
+
+      - name: 4. Exécution de l'analyse IA (Script Principal)
+        env:
+          # Injection sécurisée de la clé API depuis GitHub Secrets (DevSecOps)
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python intel_processor.py
+
+      - name: 5. Sauvegarde du rapport d'analyse (Artifact)
+        uses: actions/upload-artifact@v3
+        with:
+          name: Rapport-Securite-Quotidien
+          path: security_report.csv
