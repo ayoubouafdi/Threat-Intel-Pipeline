@@ -79,6 +79,6 @@ for item in real_news:
 # =====================================================================
 df = pd.DataFrame(results)
 # Sauvegarde des résultats dans un fichier CSV (qui sera récupéré par le pipeline CI/CD)
-df.to_csv('security_report.csv', index=False)
+df.to_csv("security_report.csv", index=False, sep=';', encoding='utf-16')
 
 print("Exécution du pipeline terminée. Le rapport de sécurité est généré avec succès !")
