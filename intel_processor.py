@@ -79,6 +79,8 @@ for item in real_news:
 # =====================================================================
 df = pd.DataFrame(results)
 # Sauvegarde des résultats dans un fichier CSV (qui sera récupéré par le pipeline CI/CD)
-df.to_csv("security_report.csv", index=False, sep=';', encoding='utf-16')
+with open('security_report.csv', 'w', encoding='utf-8-sig') as f:
+    f.write('sep=;\n') # Cette ligne force Excel à utiliser le point-virgule
+    df.to_csv(f, index=False, sep=';')
 
 print("Exécution du pipeline terminée. Le rapport de sécurité est généré avec succès !")
